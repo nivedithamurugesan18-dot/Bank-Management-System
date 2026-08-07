@@ -1,197 +1,368 @@
-# Bank-Management-System
-# 🏦 Bank Management System (Python Backend)
+# 🏦 SecureBank – Python Backend Development
 
-A console-based Bank Management System developed in Python to demonstrate the evolution of backend development concepts through multiple storage techniques and data structures.
+## 📌 Project Overview
 
-This project was developed as part of the Python Backend coursework, where each week introduces a new concept while extending the same application.
+**SecureBank** is a Python-based banking application developed as part of a weekly Python Backend Development program.
 
----
+The project is developed step by step over multiple weeks. It starts as a simple console-based banking application and gradually evolves into a structured backend application with persistence, FastAPI, database integration, validation, and error handling.
 
-## 📌 Project Objective
+By the end of **Week 8**, the project includes:
 
-Build a banking application capable of:
-
-- Creating customer accounts
-- Depositing money
-- Withdrawing money
-- Checking account balance
-
-The application progressively evolves from simple in-memory storage to persistent storage using various Python technologies.
-
----
-
-## 🚀 Features
-
-- ✅ Create New Account
-- ✅ Prevent Duplicate Account IDs
-- ✅ Deposit Money
-- ✅ Withdraw Money
-- ✅ Balance Inquiry
-- ✅ View All Accounts
-- ✅ Sorted Ledger View
-- ✅ Data Persistence
-- ✅ JSON Serialization
-- ✅ Object Serialization using Pickle
+* Account management
+* Deposits and withdrawals
+* Money transfers
+* Transaction reversal
+* Customer account indexing
+* Sorted account statements
+* JSON data persistence
+* Repository-based architecture
+* FastAPI endpoints
+* Layered architecture
+* SQLite/PostgreSQL database support
+* Pydantic validation
+* Global exception handling
 
 ---
 
-## 📅 Development Timeline
+# 🎯 Project Objectives
 
-| Week | Storage Technique | New Features |
-|------|-------------------|--------------|
-| Week 1 | Python List | Create Account, Deposit, Withdraw, Balance Check |
-| Week 2 | Dictionary | Faster Account Lookup using Dictionary Keys |
-| Week 3 | Ordered Dictionary | View All Accounts in Insertion Order |
-| Week 4 | Sorted Dictionary View | Display Accounts in Sorted Order |
-| Week 5 | Text File (.txt) | Permanent Storage using Text Files |
-| Week 6 | CSV File (.csv) | Store and Retrieve Accounts using CSV |
-| Week 7 | JSON (.json) | JSON Serialization & Deserialization |
-| Week 8 | Pickle (.pkl) | Binary Object Serialization |
+The main objectives of this project are:
 
----
-
-## 🛠️ Technologies Used
-
-- Python 3
-- Object-Oriented Programming (OOP)
-- Lists
-- Dictionaries
-- Ordered Dictionary
-- File Handling
-- CSV Module
-- JSON Module
-- Pickle Module
-- Git
-- GitHub
-- Visual Studio Code
+* Strengthen Python programming fundamentals
+* Build a real-world banking application
+* Understand data structures and their practical usage
+* Learn backend development concepts step by step
+* Implement data persistence
+* Develop REST APIs using FastAPI
+* Understand layered backend architecture
+* Implement proper validation and error handling
 
 ---
 
-## 📂 Project Structure
+# 📅 Weekly Development Progress
+
+## Week 1 – Account Fundamentals
+
+Built the basic **console-based banking application** using Python.
+
+### Features
+
+* Create account
+* Deposit money
+* Withdraw money
+* Check balance
+* Close account
+
+### Concepts Used
+
+* Python Dictionary
+* `@dataclass`
+* While loop
+* User input
+* Custom exceptions
+
+The account data is stored in an in-memory dictionary for fast access by account ID.
+
+---
+
+## Week 2 – Transfers & Reversals
+
+Extended the banking application with transaction-related features.
+
+### Features Added
+
+* Transfer money between accounts
+* Reverse the last transaction
+* Search accounts by customer name
+* Transaction history
+
+### Concepts Used
+
+* `dict`
+* `defaultdict`
+* `@dataclass`
+* Transaction tracking
+* Manual rollback
+
+The transfer operation is designed so that a failed transfer does not partially modify the accounts.
+
+---
+
+## Week 3 – Sorted Statements & Range Queries
+
+Added sorted account and transaction operations.
+
+### Features Added
+
+* Sort accounts by ID
+* Sort accounts by balance
+* Generate transaction statements
+* Search transactions within a date range
+
+### Concepts Used
+
+* `bisect`
+* `bisect.insort()`
+* `SortedDict`
+* `.irange()`
+* `timeit`
+
+A benchmark was also introduced to compare insertion performance between different sorted structures.
+
+---
+
+## Week 4 – JSON Persistence
+
+The application was upgraded so that data can survive after the program is restarted.
+
+### Features Added
+
+* Save account data
+* Save transaction history
+* Load data after restart
+* Repository abstraction
+
+### Technologies / Concepts
+
+* `json`
+* `dataclasses`
+* `pathlib`
+* Abstract Base Classes
+* Pydantic models
+* Repository pattern
+
+The JSON repository acts as a bridge toward future database integration.
+
+---
+
+## Week 5 – FastAPI Foundation
+
+The banking application was started as a REST API using FastAPI.
+
+### API Features
+
+* `GET /accounts`
+* `GET /accounts/{id}`
+
+### Technologies
+
+* FastAPI
+* Uvicorn
+* Pydantic
+* Dependency Injection
+* Swagger/OpenAPI documentation
+
+The API can be tested using FastAPI's interactive `/docs` interface.
+
+---
+
+## Week 6 – Layered Architecture
+
+The application was reorganized into separate backend layers.
+
+### Architecture
 
 ```text
-Week-1-Bank-Management-System/
-│
-├── src/
-│   ├── models/
-│   │   └── account.py
-│   │
-│   ├── services/
-│   │   └── bank_service.py
-│   │
-│   ├── utils/
-│   │   └── validator.py
-│   │
-│   └── main.py
-│
-├── data/
-│   ├── accounts.txt
-│   ├── accounts.csv
-│   ├── accounts.json
-│   └── accounts.pkl
-│
-├── README.md
-├── requirements.txt
-└── .gitignore
+Router
+   ↓
+Service
+   ↓
+Repository
 ```
+
+### Features
+
+* Full CRUD operations
+* Transfer functionality
+* Transaction reversal
+* Dependency injection
+
+### Concepts
+
+* `APIRouter`
+* `Depends()`
+* `HTTPException`
+* Service layer
+* Repository layer
+* Separation of concerns
+
+Business logic is kept inside the service layer rather than directly inside the API routes.
 
 ---
 
-## 📚 Concepts Demonstrated
+## Week 7 – Database Integration
 
-- Object-Oriented Programming
-- Classes & Objects
-- Functions
-- Lists
-- Dictionaries
-- Ordered Collections
-- Searching Algorithms
-- Data Validation
-- Exception Handling
-- File Handling
-- CSV Processing
-- JSON Serialization
-- Pickle Serialization
-- Modular Programming
-- Backend Project Structure
+The JSON repository was replaced with real database persistence.
 
----
+### Technologies
 
-## ▶️ How to Run
+* SQLAlchemy
+* SQLite
+* PostgreSQL
 
-Clone the repository
+### Features
 
-```bash
-git clone https://github.com/your-username/Bank-Management-System.git
-```
+* Store accounts in a database
+* Retrieve accounts
+* Filter account data
+* Persistent data across application restarts
 
-Navigate to the project
-
-```bash
-cd Bank-Management-System/src
-```
-
-Run
-
-```bash
-python main.py
-```
+SQLAlchemy ORM is used instead of writing raw SQL queries.
 
 ---
 
-## 📸 Sample Menu
+## Week 8 – Validation & Exception Handling
+
+The application was improved with proper input validation and centralized error handling.
+
+### Features
+
+* Validate request data
+* Reject invalid amounts
+* Handle insufficient funds
+* Handle missing accounts
+* Return structured error responses
+* Global exception handlers
+
+### Technologies
+
+* Pydantic v2
+* `Field`
+* `field_validator`
+* FastAPI exception handlers
+* `HTTPException`
+
+Invalid requests are handled with appropriate HTTP responses instead of producing raw server tracebacks.
+
+---
+
+# 🛠️ Technologies Used
+
+* **Python**
+* **FastAPI**
+* **Pydantic**
+* **SQLAlchemy**
+* **SQLite**
+* **PostgreSQL**
+* **JSON**
+* **Git**
+* **GitHub**
+* **VS Code**
+
+---
+
+# 🏗️ Development Journey
 
 ```text
-========== BANK MANAGEMENT SYSTEM ==========
-1. Create Account
-2. Deposit
-3. Withdraw
-4. Balance Check
-5. View All Accounts
-6. View Sorted Ledger
-7. Save Data
-8. Load Data
-9. Exit
+Week 1
+Console Banking Application
+        ↓
+Week 2
+Transfers + Reversals
+        ↓
+Week 3
+Sorted Statements
+        ↓
+Week 4
+JSON Persistence
+        ↓
+Week 5
+FastAPI
+        ↓
+Week 6
+Layered Architecture
+        ↓
+Week 7
+SQLAlchemy + Database
+        ↓
+Week 8
+Validation + Exception Handling
 ```
 
 ---
 
-## 📈 Learning Outcomes
+# 📂 Project Evolution
 
-Through this project, the following Python backend concepts were practiced:
+The project is continuously improved every week instead of creating a completely new application.
 
-- Data Structure Selection
-- Time Complexity Improvements
-- Object-Oriented Design
-- Modular Programming
-- Persistent Storage
-- Data Serialization
-- Git Version Control
-- Incremental Software Development
-
----
-
-## 🎯 Future Improvements
-
-- SQLite Database Integration
-- MySQL/PostgreSQL Support
-- User Authentication
-- Transaction History
-- Interest Calculation
-- Money Transfer Between Accounts
-- Account Statements
-- REST API using Flask/FastAPI
-- Web Dashboard
-- Unit Testing
+```text
+SecureBank
+│
+├── Console Application
+│
+├── Transaction Management
+│
+├── Sorted Statements
+│
+├── JSON Persistence
+│
+├── FastAPI
+│
+├── Layered Architecture
+│
+├── Database
+│
+└── Validation & Exception Handling
+```
 
 ---
 
-## 👨‍💻 Developed By
+# 🔐 Current Status – Week 8
 
-**Niveditha M**
+The SecureBank application has progressed from a basic Python console application into a structured backend system with:
 
-B.Tech Artificial Intelligence & Data Science
-
-Python Backend Development Coursework
+✅ Account Management
+✅ Deposit & Withdrawal
+✅ Money Transfer
+✅ Transaction Reversal
+✅ Customer Indexing
+✅ Sorted Statements
+✅ JSON Persistence
+✅ FastAPI REST API
+✅ Layered Architecture
+✅ SQLAlchemy Database
+✅ Pydantic Validation
+✅ Global Exception Handling
 
 ---
+
+# 📚 Learning Outcome
+
+Through this project, I have gained practical experience in:
+
+* Python programming
+* Object-oriented programming
+* Data structures
+* Exception handling
+* File persistence
+* REST API development
+* Backend architecture
+* Database integration
+* Data validation
+* Git and GitHub
+
+---
+
+# 🚀 Future Development
+
+The project will continue to be enhanced in the upcoming weeks with:
+
+* Password hashing
+* User authentication
+* JWT authentication
+* Role-based authorization
+* Automated testing
+* API documentation and pagination
+* Docker containerization
+* Production-style deployment
+
+---
+
+# 👩‍💻 Development
+
+**Project:** SecureBank
+**Program:** Python Backend Developer
+**Development Environment:** VS Code
+**Version Control:** Git & GitHub
+
+This project is being developed incrementally as part of a weekly backend development program.
